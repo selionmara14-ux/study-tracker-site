@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 400" width="480" height="400" role="img" aria-label="An open notebook, a stack of books and a cup of tea on a desk">
+  <circle cx="132" cy="102" r="60" fill="none" stroke="#cbd1ad" stroke-width="18"/>
+  <path d="M132 102V70M132 102l26 12" stroke="#2a241e" stroke-width="3.2" stroke-linecap="round"/>
+  <circle cx="132" cy="102" r="3.4" fill="#b45f3f"/>
+  <path d="M36 332c70-5 140-5 208-2 66 3 132 2 200-1" fill="none" stroke="#d3c2a6" stroke-width="2.2" stroke-linecap="round"/>
+  <g>
+    <rect x="52" y="264" width="146" height="19" rx="4" fill="#46533a"/>
+    <rect x="60" y="285" width="132" height="21" rx="4" fill="#b45f3f"/>
+    <rect x="48" y="308" width="156" height="23" rx="4" fill="#5c6b4b"/>
+    <rect x="57" y="268" width="136" height="4.5" rx="2.2" fill="#f7f0e3" opacity="0.45"/>
+    <rect x="65" y="290" width="122" height="4.5" rx="2.2" fill="#f7f0e3" opacity="0.45"/>
+    <rect x="53" y="313" width="146" height="4.5" rx="2.2" fill="#f7f0e3" opacity="0.4"/>
+    <rect x="176" y="308" width="7" height="23" rx="2" fill="#c9a75e"/>
+  </g>
+  <g transform="rotate(-3 300 292)">
+    <rect x="222" y="262" width="78" height="63" rx="5" fill="#fdf8ee" stroke="#e5d8c2" stroke-width="2"/>
+    <rect x="300" y="262" width="78" height="63" rx="5" fill="#fbf3e6" stroke="#e5d8c2" stroke-width="2"/>
+    <line x1="300" y1="262" x2="300" y2="325" stroke="#e5d8c2" stroke-width="2"/>
+    <path d="M296 262h8v20l-4-5-4 5z" fill="#b45f3f"/>
+    <g stroke="#c9b79b" stroke-width="2.6" stroke-linecap="round">
+      <line x1="234" y1="280" x2="288" y2="280"/>
+      <line x1="234" y1="294" x2="288" y2="294"/>
+      <line x1="234" y1="308" x2="270" y2="308"/>
+      <line x1="312" y1="280" x2="366" y2="280"/>
+      <line x1="312" y1="294" x2="366" y2="294"/>
+      <line x1="312" y1="308" x2="348" y2="308"/>
+    </g>
+  </g>
+  <g>
+    <path d="M384 288h44v30a9 9 0 0 1-9 9h-26a9 9 0 0 1-9-9z" fill="#b45f3f"/>
+    <path d="M428 296h5a8.5 8.5 0 0 1 0 17h-5" fill="none" stroke="#b45f3f" stroke-width="5" stroke-linecap="round"/>
+    <path d="M398 276c-4-5 4-8 0-13M412 276c-4-5 4-8 0-13" fill="none" stroke="#c9b79b" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M388 296h36" stroke="#f7f0e3" stroke-width="2.4" opacity="0.45"/>
+  </g>
+  <g fill="#c9a75e">
+    <circle cx="352" cy="86" r="4.5"/>
+    <circle cx="374" cy="66" r="4"/>
+    <circle cx="396" cy="48" r="3.5"/>
+    <circle cx="418" cy="32" r="3"/>
+  </g>
+</svg>
