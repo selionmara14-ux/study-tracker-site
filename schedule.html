@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Schedule · Study Tracker</title>
+  <meta name="description" content="A weekly study schedule: one subject per day, a fixed number of hours, and a filter for each subject.">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/main.css">
+  <script>
+    try {
+      var savedTheme = localStorage.getItem("study-tracker-theme");
+      if (savedTheme === "dark" || (!savedTheme && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+    } catch (error) {}
+  </script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <img src="images/logo.svg" alt="" width="30" height="30">
+        <span>Study Tracker</span>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a class="nav-link" href="index.html">Home</a>
+        <a class="nav-link" href="goals.html">Goals</a>
+        <a class="nav-link is-current" href="schedule.html" aria-current="page">Schedule</a>
+        <a class="nav-link" href="tips.html">Tips</a>
+        <a class="nav-link" href="progress.html">Progress</a>
+      </nav>
+      <div class="header-actions">
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+            <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"></path>
+          </svg>
+        </button>
+        <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu">
+          <span></span>
+        </button>
+      </div>
+    </div>
+    <div class="container">
+      <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile">
+        <a href="index.html">Home</a>
+        <a href="goals.html">Goals</a>
+        <a href="schedule.html" class="is-current">Schedule</a>
+        <a href="tips.html">Tips</a>
+        <a href="progress.html">Progress</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-head">
+      <div class="container">
+        <span class="crumb"><a href="index.html">Home</a> / Schedule</span>
+        <h1>Weekly Schedule</h1>
+        <svg class="underline" viewBox="0 0 200 8" aria-hidden="true" focusable="false">
+            <path d="M2 5.4C34 1.6 66 6.8 100 4.2s64-2.8 98 0.6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+          </svg>
+        <p class="lead">Seven days, one subject at a time. Sunday starts the week and Saturday closes it with a review.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="filter-row reveal">
+          <div class="chips" data-schedule-filters>
+            <button class="chip is-active" data-subject-filter="all" type="button">All days</button>
+            <button class="chip" data-subject-filter="js" type="button">JavaScript</button>
+            <button class="chip" data-subject-filter="html-css" type="button">HTML and CSS</button>
+            <button class="chip" data-subject-filter="de" type="button">Digital Engineering</button>
+            <button class="chip" data-subject-filter="revision" type="button">Revision</button>
+          </div>
+          <span class="panel-note" data-schedule-count>7 days shown</span>
+        </div>
+
+        <div class="table-wrap reveal">
+          <table>
+            <thead>
+              <tr><th scope="col">Day</th><th scope="col">Subject</th><th scope="col">Time</th></tr>
+            </thead>
+            <tbody data-schedule-table>
+              <tr data-day="0" data-subject="js">
+                <td data-label="Day">Sunday</td>
+                <td data-label="Subject"><span class="subject"><span class="dot"></span>JavaScript</span></td>
+                <td data-label="Time"><span class="time-pill">2 hours</span></td>
+              </tr>
+              <tr data-day="1" data-subject="html-css">
+                <td data-label="Day">Monday</td>
+                <td data-label="Subject"><span class="subject"><span class="dot dot-2"></span>HTML and CSS</span></td>
+                <td data-label="Time"><span class="time-pill">1.5 hours</span></td>
+              </tr>
+              <tr data-day="2" data-subject="de">
+                <td data-label="Day">Tuesday</td>
+                <td data-label="Subject"><span class="subject"><span class="dot dot-2"></span>Digital Engineering</span></td>
+                <td data-label="Time"><span class="time-pill">2 hours</span></td>
+              </tr>
+              <tr data-day="3" data-subject="revision">
+                <td data-label="Day">Wednesday</td>
+                <td data-label="Subject"><span class="subject"><span class="dot dot-3"></span>Revision</span></td>
+                <td data-label="Time"><span class="time-pill">1 hour</span></td>
+              </tr>
+              <tr data-day="4" data-subject="js">
+                <td data-label="Day">Thursday</td>
+                <td data-label="Subject"><span class="subject"><span class="dot"></span>JavaScript practice</span></td>
+                <td data-label="Time"><span class="time-pill">1.5 hours</span></td>
+              </tr>
+              <tr data-day="5" data-subject="revision">
+                <td data-label="Day">Friday</td>
+                <td data-label="Subject"><span class="subject"><span class="dot dot-3"></span>Notes and revision</span></td>
+                <td data-label="Time"><span class="time-pill">1 hour</span></td>
+              </tr>
+              <tr data-day="6" data-subject="revision">
+                <td data-label="Day">Saturday</td>
+                <td data-label="Subject"><span class="subject"><span class="dot dot-3"></span>Weekly review</span></td>
+                <td data-label="Time"><span class="time-pill">1 hour</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="empty is-hidden" data-schedule-empty>No days match this subject yet.</p>
+      </div>
+    </section>
+
+    <section class="section-tight">
+      <div class="container">
+        <div class="split">
+          <div class="card reveal">
+            <div class="panel-title">
+              <h3>Hours per subject</h3>
+              <span class="panel-note">10 hours in total</span>
+            </div>
+            <div class="hours-list">
+              <div class="hours-row">
+                <span class="hours-name">JavaScript</span>
+                <div class="bar"><div class="bar-fill" data-hours-bar="3.5"></div></div>
+                <span class="hours-value">3.5 h</span>
+              </div>
+              <div class="hours-row">
+                <span class="hours-name">Revision</span>
+                <div class="bar"><div class="bar-fill" data-hours-bar="3"></div></div>
+                <span class="hours-value">3 h</span>
+              </div>
+              <div class="hours-row">
+                <span class="hours-name">Digital Engineering</span>
+                <div class="bar"><div class="bar-fill" data-hours-bar="2"></div></div>
+                <span class="hours-value">2 h</span>
+              </div>
+              <div class="hours-row">
+                <span class="hours-name">HTML and CSS</span>
+                <div class="bar"><div class="bar-fill" data-hours-bar="1.5"></div></div>
+                <span class="hours-value">1.5 h</span>
+              </div>
+            </div>
+          </div>
+          <div class="card card-aside reveal reveal-d1">
+            <div class="panel-title">
+              <h3>How I use this table</h3>
+            </div>
+            <div class="mini-list">
+              <div class="mini-item"><b>1</b><span>The day is fixed, the hour is fixed, and nothing else is planned on top.</span></div>
+              <div class="mini-item"><b>2</b><span>Long sessions sit at the start of the week, when I still have energy.</span></div>
+              <div class="mini-item"><b>3</b><span>Wednesday and the weekend are short on purpose, for revision and for rest.</span></div>
+            </div>
+            <div class="btn-row">
+              <a class="btn btn-quiet" href="goals.html">Back to the goals</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="index.html">
+            <img src="images/logo.svg" alt="" width="28" height="28">
+            <span>Study Tracker</span>
+          </a>
+          <p>Made while learning HTML, CSS and JavaScript.</p>
+        </div>
+        <nav class="footer-links" aria-label="Footer">
+          <a href="index.html">Home</a>
+          <a href="goals.html">Goals</a>
+          <a href="schedule.html">Schedule</a>
+          <a href="tips.html">Tips</a>
+          <a href="progress.html">Progress</a>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <span>Study Tracker · <span data-year>2026</span></span>
+        <a class="to-top" href="#top">Back to top</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/store.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/schedule.js" defer></script>
+</body>
+</html>

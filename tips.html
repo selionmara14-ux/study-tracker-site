@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tips · Study Tracker</title>
+  <meta name="description" content="Study tips I keep coming back to: short sessions, writing code by hand, reviewing daily, and knowing when to stop.">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/main.css">
+  <script>
+    try {
+      var savedTheme = localStorage.getItem("study-tracker-theme");
+      if (savedTheme === "dark" || (!savedTheme && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+    } catch (error) {}
+  </script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <img src="images/logo.svg" alt="" width="30" height="30">
+        <span>Study Tracker</span>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a class="nav-link" href="index.html">Home</a>
+        <a class="nav-link" href="goals.html">Goals</a>
+        <a class="nav-link" href="schedule.html">Schedule</a>
+        <a class="nav-link is-current" href="tips.html" aria-current="page">Tips</a>
+        <a class="nav-link" href="progress.html">Progress</a>
+      </nav>
+      <div class="header-actions">
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+            <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"></path>
+          </svg>
+        </button>
+        <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu">
+          <span></span>
+        </button>
+      </div>
+    </div>
+    <div class="container">
+      <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile">
+        <a href="index.html">Home</a>
+        <a href="goals.html">Goals</a>
+        <a href="schedule.html">Schedule</a>
+        <a href="tips.html" class="is-current">Tips</a>
+        <a href="progress.html">Progress</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-head">
+      <div class="container">
+        <span class="crumb"><a href="index.html">Home</a> / Tips</span>
+        <h1>Study Tips</h1>
+        <svg class="underline" viewBox="0 0 200 8" aria-hidden="true" focusable="false">
+            <path d="M2 5.4C34 1.6 66 6.8 100 4.2s64-2.8 98 0.6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+          </svg>
+        <p class="lead">Small habits that make a study week easier. Search them, or pick a category and read the ones that fit today.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="filter-row reveal">
+          <div class="chips" data-tip-filters>
+            <button class="chip is-active" data-tip-filter="all" type="button">All</button>
+            <button class="chip" data-tip-filter="sessions" type="button">Sessions</button>
+            <button class="chip" data-tip-filter="code" type="button">Code</button>
+            <button class="chip" data-tip-filter="review" type="button">Review</button>
+            <button class="chip" data-tip-filter="focus" type="button">Focus</button>
+            <button class="chip" data-tip-filter="balance" type="button">Balance</button>
+          </div>
+          <div class="search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"></circle>
+              <path d="M16.5 16.5L21 21"></path>
+            </svg>
+            <input type="search" id="tip-search" placeholder="Search tips" aria-label="Search study tips" autocomplete="off">
+          </div>
+        </div>
+        <p class="panel-note" data-tip-count style="margin-bottom:20px">12 tips</p>
+
+        <div class="cards-grid" data-tip-grid>
+          <article class="tip-card reveal" data-tip-tag="sessions">
+            <span class="tip-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="9"></circle>
+                <path d="M12 7v5l3 2"></path>
+              </svg>
+            </span>
+            <h3>Short sessions</h3>
+            <p>Study for 25 minutes, then take a 5 minute break.</p>
+            <span class="tip-tag">Sessions</span>
+          </article>
+
+          <article class="tip-card reveal reveal-d1" data-tip-tag="code">
+            <span class="tip-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 8l-4 4 4 4M15 8l4 4-4 4"></path>
+              </svg>
+            </span>
+            <h3>Write code</h3>
+            <p>Type the examples yourself instead of only reading them.</p>
+            <span class="tip-tag">Code</span>
+          </article>
+
+          <article class="tip-card reveal reveal-d2" data-tip-tag="review">
+            <span class="tip-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 11a8 8 0 1 0-2.3 6.1"></path>
+                <path d="M20 5v6h-6"></path>
+              </svg>
+            </span>
+            <h3>Review daily</h3>
+            <p>Look at yesterday's notes before starting something new.</p>
+            <span class="tip-tag">Review</span>
+          </article>
+
+          <article class="tip-card reveal" data-tip-tag="focus">
+            <span class="tip-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="8"></circle>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+            </span>
+            <h3>Plan before you start</h3>
+            <p>Write the three things I want to finish before opening anything else.</p>
+            <span class="tip-tag">Focus</span>
+          </article>
+
+          <article class="tip-card reveal reveal-d1" data-tip-tag="focus">
+            <span class="tip-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="4" y="5" width="16" height="14" rx="2"></rect>
+                <path d="M4 10h16M9 5v14"></path>
+              </svg>
+            </span>
+            <h3>One subject at a time</h3>
+            <p>Keep the tabs I need open and close the rest until the session ends.</p>
+            <span class="tip-tag">Focus</span>
+          </article>
+
+          <article class="tip-card reveal reveal-d2" data-tip-tag="balance">
+            <span class="tip-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 9h11v5a5 5 0 0 1-5 5H10a5 5 0 0 1-5-5z"></path>
+                <path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16"></path>
+                <path d="M7 4v2M11 4v2"></path>
+              </svg>
+            </span>
+            <h3>Take a real break</h3>
+            <p>Stand up, drink water and look away from the screen for five minutes.</p>
+            <span class="tip-tag">Balance</span>
+          </article>
+
+          <article class="tip-card reveal" data-tip-tag="review">
+            <span class="tip-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 6h16M4 12h16M4 18h10"></path>
+              </svg>
+            </span>
+            <h3>Test myself</h3>
+            <p>Close the notes, explain the idea out loud, then check what I missed.</p>
+            <span class="tip-tag">Review</span>
+          </article>
+
+          <article class="tip-card reveal reveal-d1" data-tip-tag="sessions">
+            <span class="tip-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9.5 9a2.5 2.5 0 1 1 3.4 2.3c-.6.3-.9.8-.9 1.4v.6"></path>
+                <path d="M12 17h.01"></path>
+                <circle cx="12" cy="12" r="9"></circle>
+              </svg>
+            </span>
+            <h3>Ask early</h3>
+            <p>If something is still unclear after ten minutes, write the question down and ask.</p>
+            <span class="tip-tag">Sessions</span>
+          </article>
+
+          <article class="tip-card reveal reveal-d2" data-tip-tag="balance">
+            <span class="tip-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"></path>
+              </svg>
+            </span>
+            <h3>Sleep before the exam</h3>
+            <p>A short review before bed is worth more than a long night of catching up.</p>
+            <span class="tip-tag">Balance</span>
+          </article>
+
+          <article class="tip-card reveal" data-tip-tag="review">
+            <span class="tip-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 4h10l4 4v12H5z"></path>
+                <path d="M9 12h6M9 16h6"></path>
+              </svg>
+            </span>
+            <h3>Keep one notebook</h3>
+            <p>All notes in one place, so revision does not turn into searching.</p>
+            <span class="tip-tag">Review</span>
+          </article>
+
+          <article class="tip-card reveal reveal-d1" data-tip-tag="review">
+            <span class="tip-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 20l4-1 10-10a2.1 2.1 0 0 0-3-3L5 16z"></path>
+                <path d="M14 6l3 3"></path>
+              </svg>
+            </span>
+            <h3>Write it by hand</h3>
+            <p>A page of notes I wrote myself is easier to remember than a screenshot.</p>
+            <span class="tip-tag">Review</span>
+          </article>
+
+          <article class="tip-card reveal reveal-d2" data-tip-tag="focus">
+            <span class="tip-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M6 21V4"></path>
+                <path d="M6 5h11l-2 3 2 3H6z"></path>
+              </svg>
+            </span>
+            <h3>Start with the hard one</h3>
+            <p>The subject I avoid the most goes first, while my head is still clear.</p>
+            <span class="tip-tag">Focus</span>
+          </article>
+        </div>
+
+        <p class="empty is-hidden" data-tip-empty>Nothing matches that search yet. Try a shorter word.</p>
+      </div>
+    </section>
+
+    <section class="section-tight">
+      <div class="container">
+        <div class="note-card reveal">
+          <div>
+            <h2>Put a tip to work</h2>
+            <p>Pick one tip, add it to today's goals, and tick it off before the day ends.</p>
+          </div>
+          <a class="btn btn-primary" href="goals.html">Open the goals</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="index.html">
+            <img src="images/logo.svg" alt="" width="28" height="28">
+            <span>Study Tracker</span>
+          </a>
+          <p>Made while learning HTML, CSS and JavaScript.</p>
+        </div>
+        <nav class="footer-links" aria-label="Footer">
+          <a href="index.html">Home</a>
+          <a href="goals.html">Goals</a>
+          <a href="schedule.html">Schedule</a>
+          <a href="tips.html">Tips</a>
+          <a href="progress.html">Progress</a>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <span>Study Tracker · <span data-year>2026</span></span>
+        <a class="to-top" href="#top">Back to top</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/store.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/tips.js" defer></script>
+</body>
+</html>
