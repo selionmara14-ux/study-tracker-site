@@ -122,3 +122,39 @@
     node.textContent = year;
   });
 })();
+
+(function () {
+  var meta = document.querySelector('meta[name="theme-color"]');
+  if (!meta) return;
+  var colors = { light: '#f7f0e3', dark: '#17130f' };
+  function apply() {
+    var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+    meta.setAttribute('content', dark ? colors.dark : colors.light);
+  }
+  apply();
+  if (!window.MutationObserver) return;
+  new MutationObserver(apply).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+})();
+
+(function () {
+  if (!('serviceWorker' in navigator)) return;
+  var hadController = !!navigator.serviceWorker.controller;
+  var refreshing = false;
+  navigator.serviceWorker.addEventListener('controllerchange', function () {
+    if (!hadController || refreshing) return;
+    refreshing = true;
+    window.location.reload();
+  });
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('./sw.js', { scope: './' }).then(function (registration) {
+      registration.update();
+      var last = Date.now();
+      document.addEventListener('visibilitychange', function () {
+        if (document.visibilityState !== 'visible') return;
+        if (Date.now() - last < 1800000) return;
+        last = Date.now();
+        registration.update();
+      });
+    }).catch(function () {});
+  });
+})();
